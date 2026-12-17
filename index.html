@@ -30,7 +30,9 @@ header .edu{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px 6px;pa
 header .edu:hover{background:#c94a06}
 header h1{font-size:1.5rem;margin:0 0 4px;line-height:1.3;text-wrap:balance}
 header p{margin:0;color:var(--muted);font-size:.9rem}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;margin-bottom:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;flex-wrap:nowrap;align-items:center;padding:8px 0;margin-bottom:4px;overflow-x:auto;box-shadow:0 6px 8px -6px rgba(0,0,0,.18)}
+.bar .btn{white-space:nowrap;flex:none}
+@media (max-width:600px){.bar .btn{padding:6px 10px;font-size:.8rem;min-height:36px}.bar .count{font-size:.75rem;white-space:nowrap}}
 .bar .count{margin-left:auto;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
 button{font-family:inherit}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;font-size:.88rem;cursor:pointer;min-height:40px}
@@ -56,7 +58,7 @@ td.k{font-weight:700;white-space:nowrap}
 .hint{color:var(--muted);font-size:.85rem}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
 .flow .arrow{color:var(--muted)}
-.part{font-size:1.05rem;margin:28px 0 0;padding:6px 12px;border-left:4px solid var(--accent);background:var(--card);border-radius:4px}
+.part{scroll-margin-top:64px;font-size:1.05rem;margin:28px 0 0;padding:6px 12px;border-left:4px solid var(--accent);background:var(--card);border-radius:4px}
 .flow .step{border:1px solid var(--line);border-radius:8px;padding:4px 8px}
 @media (prefers-reduced-motion:no-preference){.blank{transition:background .15s,color .15s}}
 </style>
@@ -71,10 +73,10 @@ td.k{font-weight:700;white-space:nowrap}
   <p>식품기술사 주관식 대비. 회색 빈칸을 눌러 정답을 확인하세요. 정의 → 법적 근거 → 내용 순서로 먼저 소리 내어 써 본 뒤 확인합니다.</p>
 </header>
 <div class="bar">
-  <button class="btn primary" id="showAll" type="button">전체 정답 보기</button>
-  <button class="btn" id="hideAll" type="button">전체 가리기</button>
-  <button class="btn" data-go="1~3교시" type="button">1~3교시로</button>
-  <button class="btn" data-go="4~6교시" type="button">4~6교시로</button>
+  <button class="btn primary" id="showAll" type="button">정답 보기</button>
+  <button class="btn" id="hideAll" type="button">가리기</button>
+  <button class="btn" data-go="1~3교시" type="button">1~3교시</button>
+  <button class="btn" data-go="4~6교시" type="button">4~6교시</button>
   <span class="count" id="count" aria-live="polite"></span>
 </div>
 <main id="list"></main>
